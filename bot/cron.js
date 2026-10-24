@@ -1,5 +1,5 @@
 const cron = require('node-cron');
-const shell = require('shelljs');
+const { exec } = require('child_process');
 const { read } = require('./utils');
 const { CRON_VALUE_TIME, CRON_RESTART_TIME, CHAT_ID, MESSAGE_FILE } = require('./consts');
 
@@ -29,7 +29,7 @@ const cronSendMessage = (bot) => {
 
 const cronRestart = () => {
   return cron.schedule(CRON_RESTART_TIME, () => {
-    shell.exec('npm run restart');
+    exec('npm run restart');
   });
 };
 
